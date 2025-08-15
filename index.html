@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>IA de Boas Maneiras 🤖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      padding: 30px;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      margin: 10px auto;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #resposta {
+      margin-top: 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h1>IA de Boas Maneiras 🤖</h1>
+  <p>Digite uma situação para receber dicas de comportamento educado:</p>
+  <input type="text" id="situacao" placeholder="Ex: Como agir em uma entrevista?">
+  <button onclick="responder()">Receber Dicas</button>
+  <div id="resposta"></div>
+
+  <script>
+    function responder() {
+      const situacao = document.getElementById('situacao').value.toLowerCase();
+      const respostaDiv = document.getElementById('resposta');
+      let resposta = "";
+
+      if (situacao.includes("entrevista")) {
+        resposta = `
+          ✅ Vista-se de forma adequada e profissional<br>
+          ✅ Seja pontual e educado ao cumprimentar<br>
+          ✅ Mantenha contato visual e escute com atenção<br>
+          ✅ Evite interromper e fale com clareza<br>
+          ✅ Agradeça pela oportunidade no final
+        `;
+      } else if (situacao.includes("reunião")) {
+        resposta = `
+          ✅ Chegue no horário e esteja preparado<br>
+          ✅ Espere sua vez de falar e respeite opiniões<br>
+          ✅ Use linguagem respeitosa e evite gírias<br>
+          ✅ Mantenha o celular no silencioso<br>
+          ✅ Agradeça ao final da reunião
+        `;
+      } else if (situacao.includes("cumprimentar")) {
+        resposta = `
+          ✅ Cumprimente com um sorriso e tom amigável<br>
+          ✅ Use “bom dia”, “boa tarde” ou “boa noite”<br>
+          ✅ Evite ser invasivo ou tocar sem permissão<br>
+          ✅ Mantenha postura respeitosa
+        `;
+      } else if (situacao.includes("em público")) {
+        resposta = `
+          ✅ Fale em volume moderado<br>
+          ✅ Respeite o espaço dos outros<br>
+          ✅ Evite atitudes que possam incomodar<br>
+          ✅ Seja gentil com atendentes e desconhecidos
+        `;
+      } else {
+        resposta = `
+          🤔 Situação não reconhecida. Tente algo como:<br>
+          - Como agir em uma entrevista?<br>
+          - Como cumprimentar alguém?<br>
+          - Como se comportar em público?<br>
+          - Como ser educado em uma reunião?
+        `;
+      }
+
+      respostaDiv.innerHTML = `<strong>Dicas da IA:</strong><br>${resposta}`;
+    }
+  </script>
+</body>
+</html>
